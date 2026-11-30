@@ -159,6 +159,24 @@ li .blue{
     display: flex;
     gap: 20px;
 }
+a.btn-assignment{
+  display: inline-block;
+  margin: 24px 0 0 auto;
+  padding: 12px 22px;
+  border-radius: 999px;
+  background: var(--cobalt);
+  color: #fff;
+  text-decoration: none;
+  font-weight: 700;
+  display: table;
+  margin: 24px 75% 0 auto;
+  }
+
+
+a.btn-assignment:hover {
+  background: var(--ink);
+}
+
 .btn{
     display: inline-flex;
     align-items: center;
@@ -336,7 +354,7 @@ li .blue{
     overflow: hidden;
     padding: 20px 0;
 }
-.bullets span:: before {
+.bullets span::after {
     content: "✦";
     color: var(--marigold);
     font-size: 1.1rem;
@@ -524,7 +542,7 @@ li .blue{
 .skill-main i{
     color: #f26b3a;
     font-size: 2rem;
-    align-item:center;
+  align-items: center;
     display:flex;
     justify-content: center;
 }
@@ -1679,7 +1697,7 @@ footer{
     display: block;
     text-align: center;
     background: var(--ink);
-    color: #fff;
+    color: rgb(255, 255, 255);
     font-family: var(--body);
     font-weight: 700;
     font-size: .95rem;
@@ -1687,6 +1705,7 @@ footer{
     padding: 11px 18px;
     border-radius: 999px;
     transition: background .25s;
+    text-decoration: none;
 }
 .assignments-page .card:hover .open-btn
 { 
@@ -1714,3 +1733,11 @@ footer{
     background: var(--cobalt);
     transform: translateY(-3px);
 }
+
+/* Keep each project button clickable above its card link. */
+.assignments-page .open-btn {
+    position: relative;
+    z-index: 4;
+}
+
+
