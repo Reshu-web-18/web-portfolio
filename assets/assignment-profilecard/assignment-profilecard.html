@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile Card UI/UX Design</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            width: 100%;
+            height: 100vh;
+            height: 100dvh;
+            padding: 20px;
+            overflow: hidden;
+            font-family: Arial, Helvetica, sans-serif;
+            background: white;
+        }
+
+        .page-title {
+            height: 70px;
+            margin-bottom: 30px;
+            text-align: center;
+            font-size: 58px;
+        }
+
+        .card {
+            width: min(1344px, 90vw);
+            height: min(665px, calc(100dvh - 150px));
+            min-height: 400px;
+            margin: 0 auto;
+            display: flex;
+            overflow: hidden;
+            border-radius: 15px 55px 55px 15px;
+            box-shadow: 10px 12px 14px rgb(136, 136, 136);
+            transform: translateY(30px);
+        }
+
+        .title-panel {
+            width: 65%;
+            display: flex;
+            align-items: center;
+            padding: 30px;
+            border-left: 27px solid navy;
+            background: rgb(245, 245, 245);
+            color: navy;
+        }
+
+        .title-panel h1 {
+            font-size: clamp(60px, 8vw, 150px);
+            line-height: 1.1;
+        }
+
+        .profile-panel {
+            width: 35%;
+            position: relative;
+            background: white;
+            text-align: center;
+        }
+
+        .profile-top {
+            height: 30%;
+            background: navy;
+        }
+
+        .profile-image {
+            width: 140px;
+            height: 140px;
+            position: absolute;
+            top: 18%;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 6px;
+            border: 5px solid navy;
+            border-radius: 50%;
+            background: white;
+            overflow: hidden;
+        }
+
+        .profile-image img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .profile-info {
+            padding: 80px 16px 15px;
+        }
+
+        .profile-info h2 {
+            margin-bottom: 12px;
+            font-size: clamp(20px, 2vw, 36px);
+        }
+
+        .profile-info p {
+            margin-bottom: 12px;
+            font-size: clamp(15px, 1.3vw, 22px);
+        }
+
+        .social-icons {
+            margin: 22px 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-evenly;
+            font-size: 28px;
+        }
+
+        .facebook { color: rgb(8, 102, 255); }
+        .instagram { color: rgb(240, 75, 35); }
+        .github { color: rgb(214, 107, 231); }
+        .linkedin { color: rgb(10, 102, 194); }
+        .behance { color: rgb(0, 143, 54); }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+        }
+
+        .buttons a {
+            min-width: 140px;
+            padding: 12px 18px;
+            border-radius: 30px;
+            background: navy;
+            color: white;
+            font-size: 17px;
+            text-decoration: none;
+        }
+
+        .stats {
+            margin-top: 36px;
+            display: flex;
+            justify-content: space-evenly;
+            gap: 8px;
+            font-size: 19px;
+        }
+
+        .stats span {
+            white-space: nowrap;
+        }
+
+        /* Like, comment aur share icons ke colors */
+        .stats .fa-heart {
+            color: red;
+        }
+
+        .stats .fa-comment {
+            color: green;
+        }
+
+        .stats .fa-share {
+            color: blue;
+        }
+
+        @media (max-width: 800px) {
+            body {
+                padding: 12px;
+            }
+
+            .page-title {
+                height: 48px;
+                margin-bottom: 12px;
+                font-size: 40px;
+            }
+
+            .card {
+                width: min(500px, 100%);
+                height: calc(100dvh - 90px);
+                min-height: 0;
+                flex-direction: column;
+                border-radius: 18px;
+            }
+
+            .title-panel {
+                width: 100%;
+                height: 34%;
+                min-height: 0;
+                padding: 18px;
+                border-left-width: 14px;
+            }
+            .profile-panel {
+                width: 100%;
+                height: 66%;
+                min-height: 0;
+            }
+
+            .profile-top {
+                height: 28%;
+            }
+
+            .profile-image {
+                top: 17%;
+                width: 105px;
+                height: 105px;
+            }
+
+            .profile-info {
+                padding: 58px 10px 8px;
+            }
+
+            .profile-info h2 {
+                margin-bottom: 7px;
+                font-size: clamp(18px, 5vw, 25px);
+            }
+
+            .profile-info p {
+                margin-bottom: 7px;
+                font-size: 15px;
+            }
+
+            .social-icons {
+                margin: 12px 0;
+                font-size: 23px;
+            }
+
+            .buttons {
+                gap: 10px;
+            }
+
+            .buttons a {
+                min-width: 0;
+                padding: 10px 16px;
+                font-size: 15px;
+            }
+
+            .stats {
+                margin-top: 18px;
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main class="card">
+        <section class="title-panel">
+            <h1>Profile<br>Card UI<br>UX Design</h1>
+        </section>
+
+        <section class="profile-panel">
+            <div class="profile-top"></div>
+
+            <div class="profile-image">
+                <img src="window.png" alt="Profile photo">
+            </div>
+
+            <div class="profile-info">
+                <h2>Website Developer</h2>
+                <p>Dezyne Ecole College</p>
+                <p>BCA 1<sup>st</sup> Year</p>
+
+                <div class="social-icons">
+                    <i class="fa-brands fa-facebook facebook"></i>
+                    <i class="fa-brands fa-instagram instagram"></i>
+                    <i class="fa-brands fa-github github"></i>
+                    <i class="fa-brands fa-linkedin linkedin"></i>
+                    <i class="fa-brands fa-behance behance"></i>
+                </div>
+
+                <div class="buttons">
+                    <a href="#">Subscribe</a>
+                    <a href="#">Message</a>
+                </div>
+
+                <div class="stats">
+                    <span><i class="fa-solid fa-heart"></i> 60.4K</span>
+                    <span><i class="fa-solid fa-comment"></i> 20K</span>
+                    <span><i class="fa-solid fa-share"></i> 12.6K</span>
+                </div>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

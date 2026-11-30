@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Electronic Product Table</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 40px 20px;
+            background-color: rgb(244, 247, 251);
+            font-family: Arial, Helvetica, sans-serif;
+            color: rgb(36, 50, 71);
+        }
+
+        h1 {
+            margin: 0 0 30px;
+            text-align: center;
+            color: rgb(23, 59, 112);
+            font-size: 32px;
+        }
+
+       .table-container {
+        max-width:850px;
+        margin: 0 auto;
+        overflow: hidden;
+        background-color: white;
+        border-radius: 10px;
+        box-shadow: 0 4px 18px rgba(25, 50, 80, 0.12);
+}
+
+    table {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+    text-align: center;
+}
+
+    th,td {
+    height: auto;
+    padding: 10px 8px;
+    border-bottom: 1px solid rgb(220, 228, 238);
+    overflow-wrap: anywhere;
+}
+
+    thead th {
+            height: 64px;
+            background-color: rgb(23, 74, 132);
+            color: white;
+            font-size: 16px;
+        }
+
+        tbody tr {
+            transition: background-color 0.2s ease;
+        }
+
+        tbody tr:hover {
+            background-color: rgb(232, 242, 255);
+        }
+
+        tbody tr:nth-child(even) {
+            background-color: rgb(247, 249, 252);
+        }
+
+        tbody tr:nth-child(even):hover {
+            background-color: rgb(232, 242, 255);
+        }
+
+        tfoot th {
+            height: 64px;
+            background-color: rgb(234, 240, 247);
+            color: rgb(23, 59, 112);
+            font-size: 17px;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 25px 12px;
+            }
+
+            h1 {
+                font-size: 25px;
+            }
+
+            th,
+            td {
+                padding: 14px 12px;
+                white-space: nowrap;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Electronic Products</h1>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Sr. No.</th>
+                    <th>Product Name</th>
+                    <th>Quantity</th>
+                    <th>Price per Unit</th>
+                    <th>Amount</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr>
+                    <td>1</td>
+                    <td>Television</td>
+                    <td>48</td>
+                    <td>₹30,000</td>
+                    <td>₹14,40,000</td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>Laptop</td>
+                    <td>24</td>
+                    <td>₹70,000</td>
+                    <td>₹16,80,000</td>
+                </tr>
+                <tr>
+                    <td>3</td>
+                    <td>Mobile Phone</td>
+                    <td>25</td>
+                    <td>₹50,000</td>
+                    <td>₹12,50,000</td>
+                </tr>
+                <tr>
+                    <td>4</td>
+                    <td>Tablet</td>
+                    <td>23</td>
+                    <td>₹30,000</td>
+                    <td>₹6,90,000</td>
+                </tr>
+                <tr>
+                    <td>5</td>
+                    <td>PlayStation 5</td>
+                    <td>25</td>
+                    <td>₹70,000</td>
+                    <td>₹17,50,000</td>
+                </tr>
+                <tr>
+                    <td>6</td>
+                    <td>Air Conditioner</td>
+                    <td>10</td>
+                    <td>₹60,000</td>
+                    <td>₹6,00,000</td>
+                </tr>
+                <tr>
+                    <td>7</td>
+                    <td>Sound System</td>
+                    <td>15</td>
+                    <td>₹10,000</td>
+                    <td>₹1,50,000</td>
+                </tr>
+                <tr>
+                    <td>8</td>
+                    <td>Dyson Vacuum Cleaner</td>
+                    <td>23</td>
+                    <td>₹50,000</td>
+                    <td>₹11,50,000</td>
+                </tr>
+                <tr>
+                    <td>9</td>
+                    <td>Refrigerator</td>
+                    <td>3</td>
+                    <td>₹30,000</td>
+                    <td>₹90,000</td>
+                </tr>
+                <tr>
+                    <td>10</td>
+                    <td>Inverter</td>
+                    <td>6</td>
+                    <td>₹1,00,000</td>
+                    <td>₹6,00,000</td>
+                </tr>
+            </tbody>
+
+            <tfoot>
+                <tr>
+                    <th colspan="4">Grand Total</th>
+                    <th>₹94,00,000</th>
+                </tr>
+            </tfoot>
+        </table>
+    </div>
+</body>
+</html>
