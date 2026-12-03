@@ -58,19 +58,6 @@ img {
   font-size: clamp(36px, 5vw, 60px);
   letter-spacing: 12px;
 }
-
-.back {
-  position: absolute;
-  left: 18px;
-  top: 18px;
-  padding: 12px 24px;
-  border-radius: 30px;
-  color: rgb(255, 255, 255);
-   background: rgb(110, 30, 28);
-  font-weight: bold;
-  text-decoration: none;
-}
-
 .center {
   flex: 1;
   min-height: 0;
