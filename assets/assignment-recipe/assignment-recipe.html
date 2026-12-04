@@ -1,4 +1,4 @@
-p<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -12,19 +12,24 @@ p<!DOCTYPE html>
             justify-content: center;
             align-items: center;
         }
+
         *{
             margin: 0;
-            padding: 0;box-sizing: border-box;
+            padding: 0;
+            box-sizing: border-box;
         }
+
         .box{
-            height: 78%;
+            height: 83%;
             width: 23%;
             /* border: 1px solid black; */
             border-radius: 10px;
             background-color: white;
+            box-shadow: 0 0 24px gray;
         }
+
         .photo{
-            height: 30%;
+            height: 28%;
             width: 100%;
             background-image: url(https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQOzuAAS73TMi4gL5pr2aiKjxKthOdaWA_oAqZZxSncDw&s=10);
             background-size: cover;
@@ -32,140 +37,146 @@ p<!DOCTYPE html>
             border-top-left-radius: 10px;
             border-top-right-radius: 10px;
         }
+
         .min{
             background-color: orange;
             color: white;
             position: relative;
-            left:80%;
+            left: 80%;
             top: 6%;
             border-radius: 15px;
             padding: 5px 10px;
             font-weight: bold;
             font-size: 14px;
         }
+
         .content {
             padding: 20px;
-        
         }
+
         h1 {
             margin-bottom: 6px;
             color: rgb(56, 41, 30);
             font-size: 24px;
-    
         }
+
         p {
             margin-bottom: 20px;
             color: rgb(81, 70, 60);
             font-size: 14px;
         }
+
         h2 {
             margin: 18px 0 10px;
             color: rgb(56, 41, 30);
             font-size: 18px;
         }
-        
+
         li {
             list-style: none;
             margin: 10px 0;
-        
         }
+
         label {
             display: flex;
             align-items: center;
             gap: 10px;
             color: rgb(81, 70, 60);
             cursor: pointer;
-        
         }
-    
+
         input:checked + span {
             color: rgb(153, 153, 153);
             text-decoration: line-through;
-        
         }
+
         .bottom{
             padding-left: 20px;
             color: rgb(81, 70, 60);
             line-height: 1.6;
         }
+
         .bottom li {
-             list-style: decimal;
+            list-style: decimal;
         }
-        
-/* Tablet Responsive */
-@media screen and (max-width: 1024px) {
-    .box {
-        width: 40%;
-        height: auto;
-    }
+        .ingredients li {
+            padding-bottom: 10px;
+            border-bottom: 1px dashed lightgray;
+        }
 
-    .photo {
-        height: 220px;
-    }
+        /* Tablet Responsive */
+        @media screen and (max-width: 1024px) {
+            .box {
+                width: 40%;
+                height: auto;
+            }
 
-    .min {
-        left: 75%;
-    }
-}
+            .photo {
+                height: 220px;
+            }
 
-/* Mobile Responsive */
-@media screen and (max-width: 768px) {
-    body {
-        height: auto;
-        min-height: 100vh;
-        padding: 25px 0;
-    }
+            .min {
+                left: 75%;
+            }
+        }
 
-    .box {
-        width: 85%;
-        height: auto;
-    }
+        /* Mobile Responsive */
+        @media screen and (max-width: 768px) {
+            body {
+                height: auto;
+                min-height: 100vh;
+                padding: 25px 0;
+            }
 
-    .photo {
-        height: 200px;
-    }
+            .box {
+                width: 85%;
+                height: auto;
+            }
 
-    .content {
-        padding: 18px;
-    }
+            .photo {
+                height: 200px;
+            }
 
-    h1 {
-        font-size: 22px;
-    }
+            .content {
+                padding: 18px;
+            }
 
-    p {
-        font-size: 14px;
-    }
-}
+            h1 {
+                font-size: 22px;
+            }
 
-/* Small Mobile */
-@media screen and (max-width: 480px) {
-    .box {
-        width: 92%;
-    }
+            p {
+                font-size: 14px;
+            }
+        }
 
-    .photo {
-        height: 180px;
-    }
+        /* Small Mobile */
+        @media screen and (max-width: 480px) {
+            .box {
+                width: 92%;
+            }
 
-    .min {
-        left: 70%;
-        font-size: 12px;
-    }
+            .photo {
+                height: 180px;
+            }
 
-    .content {
-        padding: 16px;
-    }
+            .min {
+                left: 70%;
+                font-size: 12px;
+            }
 
-    h1 {
-        font-size: 21px;
-    }
+            .content {
+                padding: 16px;
+            }
 
-    h2 {
-        font-size: 17px;
-    }
-}
+            h1 {
+                font-size: 21px;
+            }
 
+            h2 {
+                font-size: 17px;
+            }
+        }
     </style>
 </head>
 <body>
@@ -173,30 +184,34 @@ p<!DOCTYPE html>
         <div class="photo">
             <span class="min">25 Min</span>
         </div>
+
         <div class="content">
-             <h1>Vegetable Pasta</h1>
+            <h1>Vegetable Pasta</h1>
             <p>Serves 2 · Easy</p>
+
             <h2>Indredients</h2>
-            <li>
-                <lable><input type="checkbox"><span>200 g Pasta</span></input></lable>
-            </li>
-            <li>
-                <lable><input type="checkbox"><span>1 Cup Chopped Vegetsbles</span></input></lable>
-            </li>
-            <li>
-                <lable><input type="checkbox">2 tbs olive oil<span></span></input></lable>
-            </li>
-            <li>
-                <lable><input type="checkbox"><span>Salt and pepper</span></input></lable>
-            </li>
-              <h2>Quick steps</h2>
+            <ul class="ingredients">
+                <li>
+                    <label><input type="checkbox"><span>200 g Pasta</span></label>
+                </li>
+                <li>
+                    <label><input type="checkbox"><span>1 Cup Chopped Vegetsbles</span></label>
+                </li>
+                <li>
+                    <label><input type="checkbox"><span>2 tbs olive oil</span></label>
+                </li>
+                <li>
+                    <label><input type="checkbox"><span>Salt and pepper</span></label>
+                </li>
+            </ul>
+
+            <h2>Quick steps</h2>
             <ol class="bottom">
                 <li>Boil the pasta until soft.</li>
                 <li>Cook the vegetables in olive oil.</li>
                 <li>Mix in the pasta, add salt and pepper,<br>
-                     then serve.</li>
+                    then serve.</li>
             </ol>
-
         </div>
     </div>
 </body>
