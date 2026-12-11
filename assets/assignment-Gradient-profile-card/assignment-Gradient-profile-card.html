@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reshu Mahawar</title>
+
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"
+  >
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Georgia, 'Times New Roman', Times, serif;
+    }
+
+    body {
+      background: radial-gradient(whitesmoke, lightgrey);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: Arial, sans-serif;
+    }
+
+    .box {
+      height: 65%;
+      width: 28%;
+      background: linear-gradient(135deg, blue, aqua);
+      padding: 3px;
+      border-radius: 18px;
+      overflow: hidden;
+    }
+
+    .inner {
+      height: 100%;
+      width: 100%;
+      padding: 32px 20px 24px;
+      background: white;
+      border-radius: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .circle {
+      width: 100px;
+      height: 100px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      background: linear-gradient(135deg, blue, aqua);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      font-size: 2.5rem;
+      font-weight: 900;
+    }
+
+    h1 {
+      font-size: 1.6rem;
+    }
+
+    h2 {
+      color: blueviolet;
+      font-size: 1rem;
+      font-weight: 400;
+      text-transform: uppercase;
+    }
+
+    .button {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      margin: 12px 0;
+    }
+
+    .button a {
+      width: 30%;
+      min-height: 95px;
+      /* border: 1px solid black; */
+      border-radius: 14px;
+      background-color: whitesmoke;
+      color: black;
+      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      transition: 0.3s ease;
+    }
+
+    .button a i {
+      color: blueviolet;
+      font-size: 1.5rem;
+    }
+
+    .button a p {
+      color: inherit;
+      font-size: 0.9rem;
+    }
+
+    .button a:hover {
+      background: blueviolet;
+      color: white;
+      transform: translateY(-5px);
+    }
+
+    .button a:hover i {
+      color: white;
+    }
+
+    .inner::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 50%;
+      height: 100%;
+      background: linear-gradient(
+        120deg,
+        transparent,
+        rgba(255, 255, 255, 0.7),
+        transparent
+      );
+      transform: skewX(-20deg);
+      transition: left 0.8s ease;
+      pointer-events: none;
+    }
+
+    .box:hover .inner::after {
+      left: 130%;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="box">
+    <div class="inner">
+      <div class="circle">RM</div>
+
+      <h1>Reshu Mahawar</h1>
+      <h2>Web Developer</h2>
+
+      <div class="button">
+        <a href="tel:+919929584644">
+          <i class="fa-solid fa-phone"></i>
+          <p>Phone</p>
+        </a>
+
+        <a href="mailto:reshu123@gmail.com">
+          <i class="fa-solid fa-envelope"></i>
+          <p>Email</p>
+        </a>
+
+        <a href="https://wa.me/919929584644">
+          <i class="fa-brands fa-whatsapp"></i>
+          <p>WhatsApp</p>
+        </a>
+      </div>
+
+      <p>
+        Ajmer, Rajasthan, India<br>
+        www.reshumahwar.com
+      </p>
+    </div>
+  </div>
+</body>
+</html>
