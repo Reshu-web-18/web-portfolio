@@ -3,9 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Vegetable Pasta</title>
+
     <style>
-        body{
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
             height: 100vh;
             background-color: bisque;
             display: flex;
@@ -13,22 +20,15 @@
             align-items: center;
         }
 
-        *{
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        .box{
+        .box {
             height: 83%;
             width: 23%;
-            /* border: 1px solid black; */
             border-radius: 10px;
             background-color: white;
             box-shadow: 0 0 24px gray;
         }
 
-        .photo{
+        .photo {
             height: 28%;
             width: 100%;
             background-image: url(https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQOzuAAS73TMi4gL5pr2aiKjxKthOdaWA_oAqZZxSncDw&s=10);
@@ -38,7 +38,7 @@
             border-top-right-radius: 10px;
         }
 
-        .min{
+        .min {
             background-color: orange;
             color: white;
             position: relative;
@@ -85,26 +85,52 @@
             cursor: pointer;
         }
 
+        input[type="checkbox"] {
+            accent-color: #8b5e3c;
+        }
+
         input:checked + span {
             color: rgb(153, 153, 153);
             text-decoration: line-through;
         }
 
-        .bottom{
-            padding-left: 20px;
+        .bottom {
+            padding-left: 0;
             color: rgb(81, 70, 60);
             line-height: 1.6;
+            list-style: none;
+            counter-reset: step;
         }
 
         .bottom li {
-            list-style: decimal;
+            list-style: none;
+            counter-increment: step;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
         }
+
+        .bottom li::before {
+            content: counter(step);
+            width: 26px;
+            height: 26px;
+            flex-shrink: 0;
+            border-radius: 50%;
+            background-color: #8b5e3c;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 14px;
+            line-height: 1;
+        }
+
         .ingredients li {
             padding-bottom: 10px;
             border-bottom: 1px dashed lightgray;
         }
 
-        /* Tablet Responsive */
+        /* Tablet */
         @media screen and (max-width: 1024px) {
             .box {
                 width: 40%;
@@ -120,7 +146,7 @@
             }
         }
 
-        /* Mobile Responsive */
+        /* Mobile */
         @media screen and (max-width: 768px) {
             body {
                 height: auto;
@@ -150,7 +176,7 @@
             }
         }
 
-        /* Small Mobile */
+        /* Small mobile */
         @media screen and (max-width: 480px) {
             .box {
                 width: 92%;
@@ -179,6 +205,7 @@
         }
     </style>
 </head>
+
 <body>
     <div class="box">
         <div class="photo">
@@ -189,13 +216,13 @@
             <h1>Vegetable Pasta</h1>
             <p>Serves 2 · Easy</p>
 
-            <h2>Indredients</h2>
+            <h2>Ingredients</h2>
             <ul class="ingredients">
                 <li>
                     <label><input type="checkbox"><span>200 g Pasta</span></label>
                 </li>
                 <li>
-                    <label><input type="checkbox"><span>1 Cup Chopped Vegetsbles</span></label>
+                    <label><input type="checkbox"><span>1 Cup Chopped Vegetables</span></label>
                 </li>
                 <li>
                     <label><input type="checkbox"><span>2 tbs olive oil</span></label>
@@ -209,8 +236,10 @@
             <ol class="bottom">
                 <li>Boil the pasta until soft.</li>
                 <li>Cook the vegetables in olive oil.</li>
-                <li>Mix in the pasta, add salt and pepper,<br>
-                    then serve.</li>
+                <li>
+                    Mix in the pasta, add salt and pepper,
+                    then serve.
+                </li>
             </ol>
         </div>
     </div>
