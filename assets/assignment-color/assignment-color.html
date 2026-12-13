@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title></title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #2b3e50;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: Georgia, serif;
+    }
+
+    .main-container {
+      width: 100%;
+      text-align: center;
+    }
+
+    .main-container input {
+      display: none;
+    }
+
+    .quote-card {
+      width: 60%;
+      margin: auto;
+      padding: 45px 30px 30px;
+      border-radius: 28px;
+      color: white;
+      transition: 0.4s;
+    }
+
+    .quote-symbol {
+      font-size: 90px;
+      margin-bottom: 35px;
+    }
+
+    .quote-card h1 {
+      max-width: 800px;
+      margin: auto;
+      font-size: 34px;
+      font-style: italic;
+      line-height: 1.2;
+    }
+
+    .quote-card > p {
+      margin-top: 28px;
+      font-size: 22px;
+      font-style: italic;
+    }
+
+    .color-picker {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 20px;
+      margin-top: 25px;
+    }
+
+    .color-picker label {
+      width: 45px;
+      height: 45px;
+      border: 3px solid rgba(255, 255, 255, 0.3);
+      border-radius: 50%;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .color-picker label:hover {
+      transform: scale(1.15);
+      border-color: lightslategrey;
+    }
+
+    .blue {
+      background: #2b3e50;
+    }
+
+    .purple {
+      background: #9145ae;
+    }
+
+    .green {
+      background: #159f8b;
+    }
+
+    .red {
+      background: #c0392b;
+    }
+
+    .orange {
+      background: #e66b00;
+    }
+
+    #blue:checked ~ .quote-card {
+      background: #2b3e50;
+    }
+
+    #purple:checked ~ .quote-card {
+      background: #9145ae;
+    }
+
+    #green:checked ~ .quote-card {
+      background: #159f8b;
+    }
+
+    #red:checked ~ .quote-card {
+      background: #c0392b;
+    }
+
+    #orange:checked ~ .quote-card {
+      background: #e66b00;
+    }
+
+    #blue:checked ~ .quote-card .color-picker label[for="blue"],
+    #purple:checked ~ .quote-card .color-picker label[for="purple"],
+    #green:checked ~ .quote-card .color-picker label[for="green"],
+    #red:checked ~ .quote-card .color-picker label[for="red"],
+    #orange:checked ~ .quote-card .color-picker label[for="orange"] {
+      width: 58px;
+      height: 58px;
+      border: 4px solid rgba(255, 255, 255, 0.5);
+    }
+
+    @media (max-width: 1024px) {
+      .quote-card {
+        width: 75%;
+        padding: 40px 25px 30px;
+      }
+
+      .quote-card h1 {
+        font-size: 30px;
+      }
+
+      .quote-card > p {
+        font-size: 20px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 25px 0;
+      }
+
+      .quote-card {
+        width: 90%;
+        padding: 35px 20px 25px;
+      }
+
+      .quote-symbol {
+        font-size: 45px;
+        margin-bottom: 25px;
+      }
+
+      .quote-card h1 {
+        font-size: 24px;
+        line-height: 1.4;
+      }
+
+      .quote-card > p {
+        margin-top: 20px;
+        font-size: 17px;
+      }
+
+      .color-picker {
+        gap: 12px;
+        margin-top: 30px;
+      }
+
+      .color-picker label {
+        width: 35px;
+        height: 35px;
+      }
+
+      #blue:checked ~ .quote-card .color-picker label[for="blue"],
+      #purple:checked ~ .quote-card .color-picker label[for="purple"],
+      #green:checked ~ .quote-card .color-picker label[for="green"],
+      #red:checked ~ .quote-card .color-picker label[for="red"],
+      #orange:checked ~ .quote-card .color-picker label[for="orange"] {
+        width: 43px;
+        height: 43px;
+      }
+    }
+
+    @media (max-width: 360px) {
+      .quote-card {
+        width: 94%;
+        padding: 30px 15px;
+      }
+
+      .quote-card h1 {
+        font-size: 21px;
+      }
+
+      .quote-card > p {
+        font-size: 15px;
+      }
+
+      .color-picker {
+        gap: 9px;
+      }
+
+      .color-picker label {
+        width: 30px;
+        height: 30px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="main-container">
+    <input type="radio" name="color" id="blue" checked>
+    <input type="radio" name="color" id="purple">
+    <input type="radio" name="color" id="green">
+    <input type="radio" name="color" id="red">
+    <input type="radio" name="color" id="orange">
+
+    <div class="quote-card">
+      <div class="quote-symbol">“</div>
+
+      <h1>
+        The Best Way To Predict The Future Is To
+        Create It.
+      </h1>
+
+      <p>~ Peter Drucker</p>
+
+      <div class="color-picker">
+        <label for="blue" class="blue" aria-label="Blue"></label>
+        <label for="purple" class="purple" aria-label="Purple"></label>
+        <label for="green" class="green" aria-label="Green"></label>
+        <label for="red" class="red" aria-label="Red"></label>
+        <label for="orange" class="orange" aria-label="Orange"></label>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
