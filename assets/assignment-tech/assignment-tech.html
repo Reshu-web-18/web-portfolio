@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teck Fest 2026</title>
+</head>
+<style>
+    *{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    line-height: 1.5;
+
+}
+
+body{
+    height: 100vh;
+    background: linear-gradient(-45deg, #667eea, #764ba2, #f093fb, #4facfe);
+    background-size: 400% 400%;
+    overflow: hidden;
+    animation: slide 10s ease infinite;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    position: relative;
+}
+
+body::before{
+    content: "";
+    height: 300px;
+    width: 300px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .4);
+    position: absolute;
+    top:-19%;
+    left: -80px;
+    animation: none;
+}
+
+body::after{
+    content: "";
+    height: 300px;
+    width: 300px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .4);
+    position: absolute;
+    bottom:-19%;
+    right: -80px;
+    animation: none;
+}
+
+@keyframes slide{
+    0%, 100%{
+        background-position: 0% 50%;
+    }
+    50%{
+        background-position: 50% 100%;
+    }
+}
+
+.box{
+    height: 80%;
+    width: 60%;
+    text-align: center;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    /* border: 1px solid black; */
+}
+
+.Annual{
+    text-transform: uppercase;
+    letter-spacing: 5px;
+}
+
+h1{
+    font-size: 5rem;
+    font-weight: 1000;
+    color: rgb(245, 229, 209);
+}
+
+.title{
+    font-size: 1.5rem;
+}
+
+.time{
+    height: 20%;
+    width: 100%;
+    /* border: 1px solid black; */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    margin: 20px 0;
+}
+
+.timer{
+    height: 100%;
+    width: 15%;
+    border: 1px solid lightgray;
+    background: rgba(255, 255, 255, .4);
+    font-size: 1.3rem;
+    text-transform: uppercase;
+    border-radius: 18px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.timer p{
+    font-size: 1rem;
+}
+
+.venue{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 15%;
+    gap: 20px;
+    /* border: 1px solid black; */
+}
+
+.place{
+    background: white;
+    color: blueviolet;
+    padding: 5px 10px;
+    border-radius: 30px;
+}
+</style>
+<body>
+    <div class="box">
+        <p class="Annual">Annual Event</p>
+        <h1>Teck Fest 2026</h1>
+        <p class="title">Coding, Design & Creativity </p>
+    <div class="time">
+        <div class="timer"><h2>12</h2><p>Days</p></div>
+        <div class="timer"><h2>08</h2><p>Hours</p></div>
+        <div class="timer"><h2>45</h2><p>Minutes</p></div>
+    </div>
+    <div class="venue">
+        <div class="place"><h2>15 Dec 2026</h2></div>
+        <div class="place"><h2>10:00AM</h2></div>
+        <div class="place"><h2>Main Auditorium</h2></div>
+    </div>
+    </div>
+   
+</body>
+</html>
