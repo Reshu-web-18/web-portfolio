@@ -16,7 +16,7 @@
 
 body{
     height: 100vh;
-    background: linear-gradient(-45deg, #667eea, #764ba2, #f093fb, #4facfe);
+    background: linear-gradient(-45deg, #33438a, #442861, #7a4280, #194f7f);
     background-size: 400% 400%;
     overflow: hidden;
     animation: slide 10s ease infinite;
@@ -80,7 +80,7 @@ body::after{
 h1{
     font-size: 5rem;
     font-weight: 1000;
-    color: rgb(245, 229, 209);
+    color: rgb(255, 255, 255);
 }
 
 .title{
@@ -130,6 +130,21 @@ h1{
     color: blueviolet;
     padding: 5px 10px;
     border-radius: 30px;
+}
+.place{
+    background: white;
+    color: blueviolet;
+    padding: 5px 10px;
+    border-radius: 30px;
+    transition: all 0.4s ease;
+    cursor: pointer;
+}
+
+.place:hover{
+    background: blueviolet;
+    color: white;
+    transform: translateY(-8px) scale(1.05);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
 }
 </style>
 <body>
