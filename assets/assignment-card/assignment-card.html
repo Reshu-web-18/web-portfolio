@@ -3,241 +3,329 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pricing Plans</title>
+    <title>Pricing Plan</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: rgb(240, 242, 255);
+        }
+
+        /* Back Button */
+
+        .back-btn {
+            position: absolute;
+            top: 15px;
+            left: 20px;
+            background: rgb(40, 86, 206);
+            color: rgb(255, 255, 255);
+            padding: 10px 20px;
+            border-radius: 10px;
+            text-decoration: none;
+        }
+
+        .back-btn:hover {
+            background: rgb(23, 37, 84);
+        }
+        /* Main Section */
+
+        .pricing {
+            width: 80%;
+            margin: 65px auto 30px;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 40px;
+            color: rgb(23, 37, 84);
+            margin-bottom: 15px;
+        }
+
+        .pricing > p {
+            font-size: 18px;
+            margin-bottom: 25px;
+        }
+
+        /* Plan Switch */
+
+        .plan-switch {
+            display: inline-flex;
+            background: rgb(220, 220, 220);
+            padding: 5px;
+            border-radius: 30px;
+            margin-bottom: 35px;
+        }
+
+        .plan-switch input {
+            position: absolute;
+            opacity: 0;
+        }
+
+        .plan-switch label {
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            color: rgb(80, 80, 80);
+        }
+
+        .plan-switch input:checked + label {
+            background: rgb(255, 255, 255);
+            color: rgb(23, 37, 84);
+        }
+
+        .plan-switch input:focus-visible + label {
+            outline: 2px solid rgb(40, 86, 206);
+        }
+
+        /* Cards */
+
+        .cards {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .card {
+            width: 33.33%;
+            min-height: 450px;
+            background: rgb(255, 255, 255);
+            border: 1px solid rgb(213, 217, 229);
+            border-radius: 22px;
+            padding: 30px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+        }
+
+        .card h3 {
+            font-size: 26px;
+            margin-top: 20px;
+        }
+
+        .price {
+            font-size: 42px;
+            margin-top: 30px;
+        }
+
+        .price small {
+            font-size: 16px;
+            color: rgb(120, 120, 120);
+            font-weight: normal;
+        }
+
+        .features {
+            font-size: 18px;
+            margin: 25px 0;
+        }
+
+        /* Monthly and Yearly Price */
+
+        .year {
+            display: none;
+        }
+
+        .pricing:has(#yearly:checked) .month {
+            display: none;
+        }
+
+        .pricing:has(#yearly:checked) .year {
+            display: inline;
+        }
+
+        /* Pro Card */
+
+        .popular {
+            border: 3px solid transparent;
+
+            background:
+                linear-gradient(
+                    rgb(255, 255, 255),
+                    rgb(255, 255, 255)) padding-box,linear-gradient(145deg,rgb(255, 0, 0), rgb(255, 165, 0)) border-box;
+
+            transform: scale(1.03);
+            transition: 0.3s;
+        }
+
+        .popular:hover {
+            transform: scale(1.03) translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.12);
+        }
+
+        /* Most Popular */
+
+        .badge {
+            position: absolute;
+            top: -18px;
+            left: 50%;
+            transform: translateX(-50%);
+
+            background: linear-gradient(
+                145deg,
+                rgb(255, 0, 0),
+                rgb(255, 165, 0)
+            );
+
+            color: rgb(255, 255, 255);
+            padding: 8px 20px;
+            border-radius: 20px;
+            white-space: nowrap;
+        }
+
+        /* Get Started Button */
+
+        .card button {
+            width: 100%;
+            padding: 16px;
+            margin-top: auto;
+            background: rgb(40, 86, 206);
+            color: rgb(255, 255, 255);
+            border: none;
+            border-radius: 12px;
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+        .popular button {
+            background: linear-gradient(
+                145deg,
+                rgb(255, 0, 0),
+                rgb(255, 165, 0)
+            );
+        }
+
+        .card button:hover {
+            opacity: 0.85;
+        }
+
+        /* Mobile */
+
+        @media (max-width: 768px) {
+            .cards {
+                flex-direction: column;
+                gap: 30px;
+            }
+
+            .card {
+                width: 100%;
+            }
+
+            .popular {
+                transform: none;
+            }
+
+            .popular:hover {
+                transform: translateY(-5px);
+            }
+
+            h1 {
+                font-size: 30px;
+            }
+
+            .plan-switch label {
+                padding: 10px 12px;
+            }
+        }
+    </style>
 </head>
-<style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-body {
-    font-family: Arial, sans-serif;
-    background: rgb(240, 242, 255);
-}
-     /* Back Button */
 
-.back-btn {
-     position: absolute;
-    top: 15px;
-    left: 20px;
-    background: rgb(40, 86, 206);
-     color: rgb(255, 255, 255);
-    padding: 10px 20px;
-    border-radius: 10px;
-    text-decoration: none;
-}
-
-.back-btn:hover {
-     background: rgb(23, 37, 84);
- }
-.pricing {
-    width: 80%;
-    margin: 30px auto;
-    text-align: center;
-}
-h1 {
-    font-size: 40px;
-    color: rgb(23, 37, 84);
-    margin-bottom: 15px;
-}
-.pricing > p {
-    font-size: 18px;
-    margin-bottom: 25px;
-}
-.plan-switch {
-    display: inline-flex;
-    background: rgb(220, 220, 220);
-    padding: 5px;
-    border-radius: 30px;
-    margin-bottom: 35px;
-}
-
-.plan-switch input {
-    position: absolute;
-    opacity: 0;
-}
-.plan-switch label {
-    padding: 10px 20px;
-    border-radius: 25px;
-    cursor: pointer;
-    color: rgb(80, 80, 80);
-}
-.plan-switch input:checked + label {
-    background: rgb(255, 255, 255);
-    color: rgb(23, 37, 84);
-}
-.cards {
-    display: flex;
-    gap: 20px;
-    justify-content: center;
-}
-.card {
-    width: 33.33%;
-    min-height: 450px;
-    background: rgb(255, 255, 255);
-    border: 1px solid rgb(213, 217, 229);
-    border-radius: 22px;
-    padding: 30px 20px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    position: relative;
-}
-.card h3 {
-    font-size: 26px;
-    margin-top: 20px;
-}
-.price {
-    font-size: 42px;
-    margin-top: 30px;
-}
-.price small {
-    font-size: 16px;
-    color: rgb(120, 120, 120);
-    font-weight: normal;
-}
-.features {
-    font-size: 18px;
-    margin: 25px 0;
-}
-.year {
-    display: none;
-}
-.pricing:has(#yearly:checked) .month {
-    display: none;
-}
-.pricing:has(#yearly:checked) .year {
-    display: inline;
-}
-.popular {
-    border: 3px solid transparent;
-    background:linear-gradient(rgb(255, 255, 255), rgb(255, 255, 255)) padding-box,linear-gradient(145deg, rgb(255, 0, 0), rgb(255, 165, 0)) border-box;
-    transform: scale(1.03);
-    transition: 0.3s;
-}
-.popular:hover {
-    transform: scale(1.03) translateY(-10px);
-    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.12);
-}
-.badge {
-    position: absolute;
-    top: -18px;
-    left: 50%;
-    transform: translateX(-50%);
-    background: linear-gradient(145deg, rgb(255, 0, 0), rgb(255, 165, 0));
-    color: rgb(255, 255, 255);
-    padding: 8px 20px;
-    border-radius: 20px;
-    white-space: nowrap;
-}
-.card button {
-    width: 100%;
-    padding: 16px;
-    margin-top: auto;
-    background: rgb(40, 86, 206);
-    color: rgb(255, 255, 255);
-    border: none;
-    border-radius: 12px;
-    font-size: 18px;
-    cursor: pointer;
-}
-.popular button {
-    background: linear-gradient(145deg, rgb(255, 0, 0), rgb(255, 165, 0));
-}
-.card button:hover {
-    opacity: 0.85;
-}
-@media (max-width: 768px) {
-    .cards {
-        flex-direction: column;
-        gap: 30px;
-    }
-
-    .card {
-        width: 100%;
-    }
-
-    .popular {
-        transform: none;
-    }
-
-    h1 {
-        font-size: 30px;
-    }
-}
-</style>
 <body>
-  <a href="../Assignment_Page.html" class="back-btn">← Back</a>
-<section class="pricing">
 
-    <h1>Choose Your Plan</h1>
-    <p>Simple pricing for every stage of your project</p>
+    <!-- Back Button -->
+    <a href="../Assignment_Page.html" class="back-btn">← Back</a>
 
-    <div class="plan-switch">
-        <input type="radio" name="plan" id="monthly" checked>
-        <label for="monthly">Monthly</label>
+    <section class="pricing">
 
-        <input type="radio" name="plan" id="yearly">
-        <label for="yearly">Yearly (Save 20%)</label>
-    </div>
+        <h1>Choose Your Plan</h1>
 
-    <div class="cards">
+        <p>Simple pricing for every stage of your project</p>
 
-        <div class="card">
-            <h3>Basic</h3>
+        <div class="plan-switch">
 
-            <h2 class="price">
-                <b class="month">$9 <small>/ mo</small></b>
-                <b class="year">$86 <small>/ yr</small></b>
-            </h2>
+            <input type="radio" name="plan" id="monthly" checked>
+            <label for="monthly">Monthly</label>
 
-            <p class="features">
-                1 Website<br><br>
-                Basic Support<br><br>
-                1 GB Storage
-            </p>
+            <input type="radio" name="plan" id="yearly">
+            <label for="yearly">Yearly (Save 20%)</label>
 
-            <button>Get Started</button>
         </div>
 
-        <div class="card popular">
-            <div class="badge">Most Popular</div>
-            <h3>Pro</h3>
+        <div class="cards">
 
-            <h2 class="price">
-                <b class="month">$19 <small>/ mo</small></b>
-                <b class="year">$182 <small>/ yr</small></b>
-            </h2>
+            <!-- Basic Plan -->
 
-            <p class="features">
-                5 Websites<br><br>
-                Priority Support<br><br>
-                10 GB Storage
-            </p>
+            <div class="card">
 
-            <button>Get Started</button>
+                <h3>Basic</h3>
+
+                <h2 class="price">
+                    <b class="month">$9 <small>/ mo</small></b>
+                    <b class="year">$86 <small>/ yr</small></b>
+                </h2>
+
+                <p class="features">
+                    1 Website<br><br>
+                    Basic Support<br><br>
+                    1 GB Storage
+                </p>
+
+                <button>Get Started</button>
+
+            </div>
+
+            <!-- Pro Plan -->
+
+            <div class="card popular">
+
+                <div class="badge">Most Popular</div>
+
+                <h3>Pro</h3>
+
+                <h2 class="price">
+                    <b class="month">$19 <small>/ mo</small></b>
+                    <b class="year">$182 <small>/ yr</small></b>
+                </h2>
+
+                <p class="features">
+                    5 Websites<br><br>
+                    Priority Support<br><br>
+                    10 GB Storage
+                </p>
+
+                <button>Get Started</button>
+
+            </div>
+
+            <!-- Business Plan -->
+
+            <div class="card">
+
+                <h3>Business</h3>
+
+                <h2 class="price">
+                    <b class="month">$39 <small>/ mo</small></b>
+                    <b class="year">$374 <small>/ yr</small></b>
+                </h2>
+
+                <p class="features">
+                    Unlimited Websites<br><br>
+                    24/7 Support<br><br>
+                    50 GB Storage
+                </p>
+
+                <button>Get Started</button>
+
+            </div>
+
         </div>
 
-        <div class="card">
-            <h3>Business</h3>
-
-            <h2 class="price">
-                <b class="month">$39 <small>/ mo</small></b>
-                <b class="year">$374 <small>/ yr</small></b>
-            </h2>
-
-            <p class="features">
-                Unlimited Websites<br><br>
-                24/7 Support<br><br>
-                50 GB Storage
-            </p>
-
-            <button>Get Started</button>
-        </div>
-
-    </div>
-</section>
+    </section>
 
 </body>
 </html>
