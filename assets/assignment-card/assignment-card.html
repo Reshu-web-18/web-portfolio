@@ -33,6 +33,7 @@
         .back-btn:hover {
             background: rgb(23, 37, 84);
         }
+
         /* Main Section */
 
         .pricing {
@@ -79,10 +80,6 @@
             color: rgb(23, 37, 84);
         }
 
-        .plan-switch input:focus-visible + label {
-            outline: 2px solid rgb(40, 86, 206);
-        }
-
         /* Cards */
 
         .cards {
@@ -125,7 +122,7 @@
             margin: 25px 0;
         }
 
-        /* Monthly and Yearly Price */
+        /* Monthly and Yearly */
 
         .year {
             display: none;
@@ -143,11 +140,16 @@
 
         .popular {
             border: 3px solid transparent;
-
             background:
                 linear-gradient(
                     rgb(255, 255, 255),
-                    rgb(255, 255, 255)) padding-box,linear-gradient(145deg,rgb(255, 0, 0), rgb(255, 165, 0)) border-box;
+                    rgb(255, 255, 255)
+                ) padding-box,
+                linear-gradient(
+                    145deg,
+                    rgb(255, 0, 0),
+                    rgb(255, 165, 0)
+                ) border-box;
 
             transform: scale(1.03);
             transition: 0.3s;
@@ -158,27 +160,23 @@
             box-shadow: 0 15px 30px rgba(0, 0, 0, 0.12);
         }
 
-        /* Most Popular */
-
         .badge {
             position: absolute;
             top: -18px;
             left: 50%;
             transform: translateX(-50%);
-
             background: linear-gradient(
                 145deg,
                 rgb(255, 0, 0),
                 rgb(255, 165, 0)
             );
-
             color: rgb(255, 255, 255);
             padding: 8px 20px;
             border-radius: 20px;
             white-space: nowrap;
         }
 
-        /* Get Started Button */
+        /* Buttons */
 
         .card button {
             width: 100%;
@@ -237,8 +235,9 @@
 
 <body>
 
-    <!-- Back Button -->
-    <a href="../Assignment_Page.html" class="back-btn">← Back</a>
+    <a href="../Assignment_Page.html" class="back-btn">
+        &larr; Back
+    </a>
 
     <section class="pricing">
 
@@ -247,13 +246,11 @@
         <p>Simple pricing for every stage of your project</p>
 
         <div class="plan-switch">
-
             <input type="radio" name="plan" id="monthly" checked>
             <label for="monthly">Monthly</label>
 
             <input type="radio" name="plan" id="yearly">
             <label for="yearly">Yearly (Save 20%)</label>
-
         </div>
 
         <div class="cards">
