@@ -3,117 +3,307 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Photo Gallery</title>
+    <title>Pricing Plans</title>
 
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
+            font-family: Arial, sans-serif;
         }
+
         body {
-            background: black;
-            font-family: 'Times New Roman', Times, serif;
-            color: white;
-        }
-        h1 {
-            text-align: center;
-            margin: 30px 0;
-        }
-        .cards {
-            width: 90%;
+            min-height: 100vh;
+            background: #e9ecf7;
             display: flex;
             justify-content: center;
-            gap: 30px;
-            margin: 60px auto;
+            align-items: center;
         }
-        .card {
-            height: 500px;
-            width: 30%;
-            border-radius: 20px;
-            position: relative;
-            overflow: hidden;
-            box-shadow: 0 5px 15px rgb(60, 60, 60);
+
+        .container {
+            width: 90%;
+            text-align: center;
+            padding: 25px 0;
         }
-        .card img {
-            height: 100%;
-            width: 100%;
-            object-fit: cover;
-            display: block;
-            filter: grayscale(100%);
-            transition: 0.5s;
+
+        h1 {
+            font-size: 40px;
+            font-weight: 600;
+            color: rgb(25, 40, 80);
+            margin-bottom: 12px;
         }
-        .info {
+
+        .subtitle {
+            font-size: 18px;
+            margin-bottom: 25px;
+        }
+
+        /* Monthly and Yearly */
+
+        input[type="radio"] {
             position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 100%;
-            padding: 15px;
-            background: linear-gradient(transparent, rgba(0, 0, 0, 0.7));
-        }
-        .info h2 {
-            background: rgb(255, 230, 0);
-            color: black;
-            font-size: 13px;
-            display: inline-block;
-            padding: 6px 16px;
-            border-radius: 20px;
-        }
-        .info p {
-            color: white;
-            font-size: 16px;
-            max-height: 0;
             opacity: 0;
-            overflow: hidden;
-            transition: 0.5s;
         }
-        .card:hover img {
-            filter: grayscale(0%);
-            transform: scale(1.05);
+
+        .toggle {
+            display: inline-flex;
+            background: #d8d8d8;
+            padding: 5px;
+            border-radius: 30px;
+            margin-bottom: 35px;
         }
-        .card:hover .info p {
-            max-height: 80px;
-            opacity: 1;
-            margin-top: 10px;
+
+        .toggle label {
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 16px;
         }
-        @media (max-width: 768px) {
+
+        #monthly:checked ~ .toggle label[for="monthly"],
+        #yearly:checked ~ .toggle label[for="yearly"] {
+            background: white;
+            color: rgb(25, 40, 80);
+        }
+
+        /* Cards */
+
+        .cards {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .card {
+            width: 28%;
+            height: 450px;
+            background: #fafafa;
+            border: 1px solid #cbd2e0;
+            border-radius: 20px;
+            padding: 35px 16px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .card h2 {
+            font-size: 26px;
+            font-weight: 600;
+            margin-bottom: 25px;
+        }
+
+        /* Price */
+
+        .price {
+            font-size: 40px;
+            font-weight: 600;
+        }
+
+        .price span {
+            font-size: 15px;
+            color: gray;
+            font-weight: 400;
+        }
+
+        .year-price {
+            display: none;
+        }
+
+        #yearly:checked ~ .cards .month-price {
+            display: none;
+        }
+
+        #yearly:checked ~ .cards .year-price {
+            display: inline;
+        }
+
+        /* Website, Support, Storage Center */
+
+        .features {
+            flex: 1;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 18px;
+            text-align: center;
+        }
+
+        .features p {
+            font-size: 18px;
+            font-weight: 400;
+            margin: 0;
+        }
+
+        /* Button */
+
+        .start {
+            width: 100%;
+            padding: 13px;
+            border: none;
+            border-radius: 10px;
+            background: #2854cc;
+            color: white;
+            font-size: 17px;
+            font-weight: 400;
+            cursor: pointer;
+        }
+
+        /* Popular Card */
+
+        .popular {
+            height: 470px;
+            border: 2px solid orangered;
+            position: relative;
+        }
+
+        .badge {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(135deg, red, orange);
+            color: white;
+            border-radius: 20px;
+            padding: 6px 16px;
+            font-size: 15px;
+            white-space: nowrap;
+        }
+
+        .popular .start {
+            background: linear-gradient(135deg, red, orange);
+        }
+
+        .start:hover {
+            opacity: 0.85;
+        }
+
+        /* Mobile */
+
+        @media (max-width: 700px) {
             .cards {
-                flex-direction: column;
-                align-items: center;
+                flex-wrap: wrap;
+                gap: 30px;
             }
 
             .card {
-                width: 100%;
+                width: 280px;
+                max-width: 100%;
+                height: 450px;
+            }
+
+            .popular {
+                height: 470px;
+            }
+
+            h1 {
+                font-size: 30px;
+            }
+
+            .subtitle {
+                font-size: 16px;
+            }
+
+            .toggle label {
+                padding: 10px 12px;
             }
         }
     </style>
 </head>
+
 <body>
-    <h1>Photo Gallery</h1>
-    <div class="cards">
-        <div class="card">
-            <img src="night-hd.png" alt="Night View">
 
-            <div class="info">
-                <h2>NIGHT</h2>
-                <p>Beautiful lights under the evening sky.</p>
-            </div>
-        </div>
-        <div class="card">
-            <img src="lake.png" alt="Lake View">
+    <div class="container">
 
-            <div class="info">
-                <h2>LAKE</h2>
-                <p>A peaceful lake surrounded by nature.</p>
-            </div>
+        <h1>Choose Your Plan</h1>
+
+        <p class="subtitle">
+            Simple pricing for every stage of your project
+        </p>
+
+        <input type="radio" name="plan" id="monthly" checked>
+        <input type="radio" name="plan" id="yearly">
+
+        <div class="toggle">
+            <label for="monthly">Monthly</label>
+            <label for="yearly">Yearly (Save 20%)</label>
         </div>
-        <div class="card">
-            <img src="sky.png" alt="Sky View">
-            <div class="info">
-                <h2>SKY</h2>
-                <p>Blue skies and beautiful green trees.</p>
+
+        <div class="cards">
+
+            <!-- Basic Card -->
+
+            <div class="card">
+
+                <h2>Basic</h2>
+
+                <div class="price">
+                    <b class="month-price">$9</b>
+                    <b class="year-price">$12</b>
+                    <span>/ mo</span>
+                </div>
+
+                <div class="features">
+                    <p>1 Website</p>
+                    <p>Basic Support</p>
+                    <p>1 GB Storage</p>
+                </div>
+
+                <button class="start">Get Started</button>
+
             </div>
+
+            <!-- Pro Card -->
+
+            <div class="card popular">
+
+                <div class="badge">Most Popular</div>
+
+                <h2>Pro</h2>
+
+                <div class="price">
+                    <b class="month-price">$19</b>
+                    <b class="year-price">$53</b>
+                    <span>/ mo</span>
+                </div>
+
+                <div class="features">
+                    <p>5 Websites</p>
+                    <p>Priority Support</p>
+                    <p>10 GB Storage</p>
+                </div>
+
+                <button class="start">Get Started</button>
+
+            </div>
+
+            <!-- Business Card -->
+
+            <div class="card">
+
+                <h2>Business</h2>
+
+                <div class="price">
+                    <b class="month-price">$39</b>
+                    <b class="year-price">$375</b>
+                    <span>/ mo</span>
+                </div>
+
+                <div class="features">
+                    <p>Unlimited Websites</p>
+                    <p>24/7 Support</p>
+                    <p>50 GB Storage</p>
+                </div>
+
+                <button class="start">Get Started</button>
+
+            </div>
+
         </div>
+
     </div>
 
 </body>
