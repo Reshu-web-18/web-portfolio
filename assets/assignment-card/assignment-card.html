@@ -38,9 +38,6 @@
             font-size: 18px;
             margin-bottom: 25px;
         }
-
-        /* Monthly and Yearly */
-
         input[type="radio"] {
             position: absolute;
             opacity: 0;
@@ -67,8 +64,6 @@
             color: rgb(25, 40, 80);
         }
 
-        /* Cards */
-
         .cards {
             display: flex;
             justify-content: center;
@@ -88,13 +83,16 @@
             align-items: center;
         }
 
+        .card:not(.popular) {
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+        }
+
         .card h2 {
             font-size: 26px;
             font-weight: 600;
             margin-bottom: 25px;
         }
 
-        /* Price */
 
         .price {
             font-size: 40px;
@@ -119,8 +117,6 @@
             display: inline;
         }
 
-        /* Website, Support, Storage Center */
-
         .features {
             flex: 1;
             width: 100%;
@@ -137,9 +133,6 @@
             font-weight: 400;
             margin: 0;
         }
-
-        /* Button */
-
         .start {
             width: 100%;
             padding: 13px;
@@ -152,12 +145,20 @@
             cursor: pointer;
         }
 
-        /* Popular Card */
-
+        .start:hover {
+            opacity: 0.85;
+        }
         .popular {
             height: 470px;
             border: 2px solid orangered;
             position: relative;
+            transition: transform 0.3s ease,
+                        box-shadow 0.3s ease;
+        }
+
+        .popular:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 22px rgba(255, 69, 0, 0.2);
         }
 
         .badge {
@@ -176,12 +177,6 @@
         .popular .start {
             background: linear-gradient(135deg, red, orange);
         }
-
-        .start:hover {
-            opacity: 0.85;
-        }
-
-        /* Mobile */
 
         @media (max-width: 700px) {
             .cards {
@@ -233,11 +228,7 @@
         </div>
 
         <div class="cards">
-
-            <!-- Basic Card -->
-
             <div class="card">
-
                 <h2>Basic</h2>
 
                 <div class="price">
@@ -253,11 +244,7 @@
                 </div>
 
                 <button class="start">Get Started</button>
-
             </div>
-
-            <!-- Pro Card -->
-
             <div class="card popular">
 
                 <div class="badge">Most Popular</div>
@@ -277,18 +264,13 @@
                 </div>
 
                 <button class="start">Get Started</button>
-
             </div>
-
-            <!-- Business Card -->
-
             <div class="card">
-
                 <h2>Business</h2>
 
                 <div class="price">
                     <b class="month-price">$39</b>
-                    <b class="year-price">$375</b>
+                    <b class="year-price">$374</b>
                     <span>/ mo</span>
                 </div>
 
@@ -299,11 +281,9 @@
                 </div>
 
                 <button class="start">Get Started</button>
-
             </div>
 
         </div>
-
     </div>
 
 </body>
